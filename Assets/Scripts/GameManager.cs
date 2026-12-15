@@ -4,13 +4,18 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called before the first frame update
+    [SerializeField] RobotController robotPrefab;
+    [SerializeField] CameraController mainCamera;
+    RobotController PlayerInstance;
+    Vector2 spawnPos = Vector2.zero;
+
+
     void Start()
     {
-        
+        PlayerInstance = Instantiate(robotPrefab, position:spawnPos, rotation:Quaternion.identity);
+        mainCamera.robot = PlayerInstance;
     }
 
-    // Update is called once per frame
     void Update()
     {
         

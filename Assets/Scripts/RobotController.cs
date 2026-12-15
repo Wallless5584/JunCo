@@ -14,22 +14,27 @@ public enum Sides
 
 public class RobotController : MonoBehaviour
 {
-
-    [SerializeField] Rigidbody2D rb;
-
+    [Header("Movement Constants")]
     [SerializeField] float maxSpeed;
-    [SerializeField] float maxAirSpeed;
-    [SerializeField] float airMoveForce;
-    [SerializeField] float jumpPower;
+    [SerializeField] float acceleration;
+    [SerializeField] float frictionGround;
+    [SerializeField] float frictionAir;   
+    [SerializeField] float jumpHeight;
+
     [SerializeField] float gravityDefault;
-    [SerializeField] float gravityJump;
+    [SerializeField] float gravityAir;
 
-    [Header("Colliders")]
-    float colOffset = 0.5f;
-    float colWidth = 0.8f;
-    float colThickness = 0.05f;
+    [Header("Dynamic Variables")]
+    [SerializeField] Vector3 currentSpeed;
+    [SerializeField] float currentFriction;
 
-    [Header("Layer Masks")]
+    //Robot Collider Dimensions
+    const float colOffset = 0.5f;
+    const float colWidth = 0.9f;
+    const float colThickness = 0.01f;
+
+    [Header("References")]
+    [SerializeField] Rigidbody2D rb;
     [SerializeField] LayerMask GroundLayer;
 
 
@@ -40,65 +45,70 @@ public class RobotController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (CheckGround() == Sides.Bottom)
+        //Stats changes and restrictions based on Robot's collision with ground
+        switch (CheckGround())
         {
-            MoveOnGround();
+            case Sides.Bottom:
+                rb.gravityScale = gravityDefault;
+                currentFriction = frictionGround;
+                CheckJump();
+                break;
+            //case Sides.Left:
+            //    rb.gravityScale = gravityAir;
+            //    currentFriction = frictionAir;
+            //    break;
+            //case Sides.Right:
+            //    rb.gravityScale = gravityAir;
+            //    currentFriction = frictionAir;
+            //    break;
+            //case Sides.Top:
+            //    rb.gravityScale = gravityAir;
+            //    currentFriction = frictionAir;
+            //    break;
+            case Sides.None:
+                rb.gravityScale = gravityAir;
+                currentFriction = frictionAir;
+                break;
         }
-        else if (CheckGround() == Sides.None)
-        {
-            MoveInAir();
-        }
+
+        //Updating and adding current speed to Robot's position
+        UpdateXMovement();
+        gameObject.transform.position += currentSpeed * Time.fixedDeltaTime;
     }
 
-    public void MoveOnGround()
+    public void UpdateXMovement()
     {
-        Vector3 moveAdded = Vector2.zero;
-        rb.gravityScale = 10f;
-
-        if (Input.GetKey(KeyCode.A))
-        {
-            moveAdded += new Vector3(-maxSpeed * Time.fixedDeltaTime, 0);
-        }
+        //Calculating and changing current speed
         if (Input.GetKey(KeyCode.D))
         {
-            moveAdded += new Vector3(maxSpeed * Time.fixedDeltaTime, 0);
+            currentSpeed = new Vector3(Mathf.Lerp(currentSpeed.x, maxSpeed, acceleration), 0f);
         }
+        else if (Input.GetKey(KeyCode.A))
+        {
+            currentSpeed = new Vector3(Mathf.Lerp(currentSpeed.x, -maxSpeed, acceleration), 0f);
+        }
+        else if (currentSpeed.x != 0f)
+        {
+            currentSpeed = new Vector3(Mathf.Lerp(currentSpeed.x, 0f, currentFriction), 0f);
+        }
+
+        //Moderating current speed
+        currentSpeed = new Vector2(Mathf.Clamp(currentSpeed.x, -maxSpeed, maxSpeed), currentSpeed.y);
+    }
+
+    public void CheckJump()
+    {
         if (Input.GetKey(KeyCode.Space))
         {
             Debug.Log("JUMPED!");
-            rb.gravityScale = 10f;
-            moveAdded += new Vector3(0, jumpPower * Time.fixedDeltaTime);
+            rb.velocity = new Vector2(rb.velocity.x, Mathf.Sqrt(2f * rb.gravityScale * jumpHeight));
         }
-        gameObject.transform.position += moveAdded;
-    }
-
-    public void MoveInAir()
-    {
-        Vector2 forceAdded = Vector2.zero;
-
-        if (Input.GetKey(KeyCode.A))
-        {
-            forceAdded = new Vector2(-airMoveForce * Time.fixedDeltaTime, 0);
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            forceAdded = new Vector2(airMoveForce * Time.fixedDeltaTime, 0);
-        }
-        else
-        {
-            forceAdded = -forceAdded;
-        }
-        rb.AddForce(forceAdded);
-
-        rb.velocity = new Vector2(Mathf.Clamp(rb.velocity.x, -maxSpeed, maxSpeed), rb.velocity.y);
-
-        //Replace all AddForce with manual position control, also for Jump <---
     }
 
     public Sides CheckGround()
     {
         Vector2 robot_pos = gameObject.transform.position;
-        Debug.Log($"Position: {gameObject.transform.position}");
+        //Debug.Log($"Position: {gameObject.transform.position}");
         Sides currentSide;
 
         //Bottom
@@ -110,12 +120,12 @@ public class RobotController : MonoBehaviour
         //Right
         Collider2D Right = Physics2D.OverlapBox(new Vector2(robot_pos.x + colOffset, robot_pos.y), new Vector2(colThickness, colWidth), angle: 0, GroundLayer);
 
-        Debug.Log($"Bottom Col Pos: {new Vector2(robot_pos.x, robot_pos.y - colOffset)}");
+        //Debug.Log($"Bottom Col Pos: {new Vector2(robot_pos.x, robot_pos.y - colOffset)}");
 
         if (Bot) currentSide = Sides.Bottom;
-        else if (Top) currentSide = Sides.Top;
-        else if (Left) currentSide = Sides.Left;
-        else if (Right) currentSide = Sides.Right;
+        //else if (Top) currentSide = Sides.Top;
+        //else if (Left) currentSide = Sides.Left;
+        //else if (Right) currentSide = Sides.Right;
         else currentSide = Sides.None;
 
         Debug.Log($"Current Side: {currentSide}");

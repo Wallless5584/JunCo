@@ -1,13 +1,17 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\yaros\\Documents\\JunCo\\",
+  "WorkspaceRootPath": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|c:\\users\\yaros\\documents\\junco\\assets\\scripts\\robotcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|c:\\users\\yaros\\documents\\junco-rep\\junco\\assets\\scripts\\cameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|c:\\users\\yaros\\documents\\junco-rep\\junco\\assets\\scripts\\robotcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\robotcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|C:\\Users\\yaros\\Documents\\JunCo\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D1DEE8F6-09DA-4986-8D68-569224335F53}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -23,27 +27,41 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "CameraController.cs",
+              "DocumentMoniker": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\Assets\\Scripts\\CameraController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CameraController.cs",
+              "ToolTip": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\Assets\\Scripts\\CameraController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CameraController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T14:00:27.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "RobotController.cs",
-              "DocumentMoniker": "C:\\Users\\yaros\\Documents\\JunCo\\Assets\\Scripts\\RobotController.cs",
+              "DocumentMoniker": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\Assets\\Scripts\\RobotController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\RobotController.cs",
-              "ToolTip": "C:\\Users\\yaros\\Documents\\JunCo\\Assets\\Scripts\\RobotController.cs",
+              "ToolTip": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\Assets\\Scripts\\RobotController.cs",
               "RelativeToolTip": "Assets\\Scripts\\RobotController.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAAkwEUAAABJAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwCAAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T08:51:16.662Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "GameManager.cs",
-              "DocumentMoniker": "C:\\Users\\yaros\\Documents\\JunCo\\Assets\\Scripts\\GameManager.cs",
+              "DocumentMoniker": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\Assets\\Scripts\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GameManager.cs",
-              "ToolTip": "C:\\Users\\yaros\\Documents\\JunCo\\Assets\\Scripts\\GameManager.cs",
+              "ToolTip": "C:\\Users\\yaros\\Documents\\JunCo-rep\\JunCo\\Assets\\Scripts\\GameManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\GameManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T08:42:41.868Z"
+              "WhenOpened": "2026-12-14T08:42:41.868Z",
+              "EditorCaption": ""
             }
           ]
         }
