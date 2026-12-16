@@ -18,7 +18,7 @@ public class CameraController : MonoBehaviour
         }
         else
         {
-            gameObject.transform.position = new Vector3(robot.currentCamBoundX.position.x, gameObject.transform.position.y, -10f); //Unfinished
+            //gameObject.transform.position = new Vector3(robot.currentCamBoundX.position.x, gameObject.transform.position.y, -10f); //Unfinished
         }
 
         //Camera moves (with SmoothDamp) to a certain X/Y based on the position and scale of the bound's transform <---
@@ -27,6 +27,10 @@ public class CameraController : MonoBehaviour
         if (robot.camFollowY)
         {
             gameObject.transform.position = new Vector3(gameObject.transform.position.x, robot.transform.position.y, -10f);
+        }
+        else
+        {
+
         }
     }
 }
