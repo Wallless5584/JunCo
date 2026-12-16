@@ -1,7 +1,8 @@
-using UnityEngine;
 using System;
-using Unity.PlasticSCM.Editor.WebApi;
 using Unity.Mathematics;
+using Unity.PlasticSCM.Editor.WebApi;
+using UnityEngine;
+using UnityEngine.UI;
 
 public enum Sides
 {
@@ -14,6 +15,7 @@ public enum Sides
 
 public class RobotController : MonoBehaviour
 {
+    #region Fields
     [Header("Movement Constants")]
     [SerializeField] float maxSpeed;
     [SerializeField] float acceleration;
@@ -27,20 +29,30 @@ public class RobotController : MonoBehaviour
     [Header("Dynamic Variables")]
     [SerializeField] Vector3 currentSpeed;
     [SerializeField] float currentFriction;
+    public bool camFollowX = true;
+    public bool camFollowY = true;
+    public Transform currentCamBoundX;
+    public Transform currentCamBoundY;
 
-    //Robot Collider Dimensions
+    //Collider Dimensions
     const float colOffset = 0.5f;
     const float colWidth = 0.9f;
     const float colThickness = 0.01f;
+    const float camCheckColWidth = 1.5f;
+    
 
     [Header("References")]
-    [SerializeField] Rigidbody2D rb;
+    public Rigidbody2D rb;
     [SerializeField] LayerMask GroundLayer;
+    [SerializeField] string CamBoundXLayer;
+    [SerializeField] string CamBoundYLayer;
+    #endregion
 
 
+    #region Unity Messages
     void Start()
     {
-        
+
     }
 
     void FixedUpdate()
@@ -75,7 +87,10 @@ public class RobotController : MonoBehaviour
         UpdateXMovement();
         gameObject.transform.position += currentSpeed * Time.fixedDeltaTime;
     }
+    #endregion
 
+
+    #region Player Movement
     public void UpdateXMovement()
     {
         //Calculating and changing current speed
@@ -114,11 +129,11 @@ public class RobotController : MonoBehaviour
         //Bottom
         Collider2D Bot = Physics2D.OverlapBox(new Vector2(robot_pos.x, robot_pos.y - colOffset), new Vector2(colWidth, colThickness), angle: 0, GroundLayer);
         //Top
-        Collider2D Top = Physics2D.OverlapBox(new Vector2(robot_pos.x, robot_pos.y + colOffset), new Vector2(colWidth, colThickness), angle: 0, GroundLayer);
-        //Left
-        Collider2D Left = Physics2D.OverlapBox(new Vector2(robot_pos.x - colOffset, robot_pos.y), new Vector2(colThickness, colWidth), angle: 0, GroundLayer);
-        //Right
-        Collider2D Right = Physics2D.OverlapBox(new Vector2(robot_pos.x + colOffset, robot_pos.y), new Vector2(colThickness, colWidth), angle: 0, GroundLayer);
+        //Collider2D Top = Physics2D.OverlapBox(new Vector2(robot_pos.x, robot_pos.y + colOffset), new Vector2(colWidth, colThickness), angle: 0, GroundLayer);
+        ////Left
+        //Collider2D Left = Physics2D.OverlapBox(new Vector2(robot_pos.x - colOffset, robot_pos.y), new Vector2(colThickness, colWidth), angle: 0, GroundLayer);
+        ////Right
+        //Collider2D Right = Physics2D.OverlapBox(new Vector2(robot_pos.x + colOffset, robot_pos.y), new Vector2(colThickness, colWidth), angle: 0, GroundLayer);
 
         //Debug.Log($"Bottom Col Pos: {new Vector2(robot_pos.x, robot_pos.y - colOffset)}");
 
@@ -128,7 +143,43 @@ public class RobotController : MonoBehaviour
         //else if (Right) currentSide = Sides.Right;
         else currentSide = Sides.None;
 
-        Debug.Log($"Current Side: {currentSide}");
+        //Debug.Log($"Current Side: {currentSide}");
         return currentSide;
     }
+    #endregion
+
+
+    #region Camera Checks
+
+    //Checks if Player is in Area with Camera Movement Restrictions based on LayerMask
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundYLayer))
+        {
+            currentCamBoundY = collision.gameObject.transform;
+            camFollowY = false;
+            Debug.Log($"ENTER Cam Y Follow: {camFollowY}");
+        }
+        else if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundXLayer))
+        {
+            currentCamBoundX = collision.gameObject.transform;
+            camFollowX = false;
+            Debug.Log($"ENTER Cam X Follow: {camFollowX}");
+        } 
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundYLayer))
+        {
+            camFollowY = true;
+            Debug.Log($"EXIT Cam Y Follow: {camFollowY}");
+        }
+        else if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundXLayer))
+        {
+            camFollowX = true;
+            Debug.Log($"EXIT Cam X Follow: {camFollowX}");
+        }
+    }
+    #endregion
 }

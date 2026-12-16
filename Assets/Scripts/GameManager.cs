@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] RobotController robotPrefab;
     [SerializeField] CameraController mainCamera;
     RobotController PlayerInstance;
-    Vector2 spawnPos = Vector2.zero;
+    Vector2 spawnPos = new Vector2(0f, 5f);
 
 
     void Start()

@@ -108,10 +108,14 @@ MonoBehaviour:
   gravityAir: 1.5
   currentSpeed: {x: 0, y: 0, z: 0}
   currentFriction: 0
+  camFollowX: 1
+  camFollowY: 1
   rb: {fileID: 520064802219048712}
   GroundLayer:
     serializedVersion: 2
     m_Bits: 64
+  CamBoundXLayer: CameraBoundX
+  CamBoundYLayer: CameraBoundY
 --- !u!50 &520064802219048712
 Rigidbody2D:
   serializedVersion: 4
@@ -137,7 +141,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &4051839680985908495
 BoxCollider2D:
