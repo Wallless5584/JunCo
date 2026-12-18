@@ -27,12 +27,10 @@ public class RobotController : MonoBehaviour
     [SerializeField] float gravityAir;
 
     [Header("Dynamic Variables")]
-    [SerializeField] Vector3 currentSpeed;
+    [SerializeField] Vector2 currentSpeed;
     [SerializeField] float currentFriction;
-    public bool camFollowX = true;
-    public bool camFollowY = true;
-    public Transform currentCamBoundX;
-    public Transform currentCamBoundY;
+    public bool camFixed = false;
+    public Collider2D currentCamBound;
 
     //Collider Dimensions
     const float colOffset = 0.5f;
@@ -43,16 +41,17 @@ public class RobotController : MonoBehaviour
 
     [Header("References")]
     public Rigidbody2D rb;
+    public Collider2D col;
     [SerializeField] LayerMask GroundLayer;
-    [SerializeField] string CamBoundXLayer;
-    [SerializeField] string CamBoundYLayer;
+    [SerializeField] string CamBoundLayer;
     #endregion
 
 
     #region Unity Messages
-    void Start()
+    void Awake()
     {
-
+        rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<BoxCollider2D>();
     }
 
     void FixedUpdate()
@@ -85,7 +84,7 @@ public class RobotController : MonoBehaviour
 
         //Updating and adding current speed to Robot's position
         UpdateXMovement();
-        gameObject.transform.position += currentSpeed * Time.fixedDeltaTime;
+        rb.position += currentSpeed * Time.deltaTime;
     }
     #endregion
 
@@ -96,15 +95,15 @@ public class RobotController : MonoBehaviour
         //Calculating and changing current speed
         if (Input.GetKey(KeyCode.D))
         {
-            currentSpeed = new Vector3(Mathf.Lerp(currentSpeed.x, maxSpeed, acceleration), 0f);
+            currentSpeed = new Vector2(Mathf.Lerp(currentSpeed.x, maxSpeed, acceleration), 0f);
         }
         else if (Input.GetKey(KeyCode.A))
         {
-            currentSpeed = new Vector3(Mathf.Lerp(currentSpeed.x, -maxSpeed, acceleration), 0f);
+            currentSpeed = new Vector2(Mathf.Lerp(currentSpeed.x, -maxSpeed, acceleration), 0f);
         }
         else if (currentSpeed.x != 0f)
         {
-            currentSpeed = new Vector3(Mathf.Lerp(currentSpeed.x, 0f, currentFriction), 0f);
+            currentSpeed = new Vector2(Mathf.Lerp(currentSpeed.x, 0f, currentFriction), 0f);
         }
 
         //Moderating current speed
@@ -154,31 +153,25 @@ public class RobotController : MonoBehaviour
     //Checks if Player is in Area with Camera Movement Restrictions based on LayerMask
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundYLayer))
+        if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundLayer))
         {
-            currentCamBoundY = collision.gameObject.transform;
-            camFollowY = false;
-            Debug.Log($"ENTER Cam Y Follow: {camFollowY}");
+            currentCamBound = collision.gameObject.GetComponentInChildren<EdgeCollider2D>();
+            Debug.Log($"Cam Bound ENTERED");
         }
-        else if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundXLayer))
-        {
-            currentCamBoundX = collision.gameObject.transform;
-            camFollowX = false;
-            Debug.Log($"ENTER Cam X Follow: {camFollowX}");
-        } 
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundYLayer))
+        if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundLayer))
         {
-            camFollowY = true;
-            Debug.Log($"EXIT Cam Y Follow: {camFollowY}");
-        }
-        else if (collision.gameObject.layer == LayerMask.NameToLayer(CamBoundXLayer))
-        {
-            camFollowX = true;
-            Debug.Log($"EXIT Cam X Follow: {camFollowX}");
+            if (currentCamBound)
+            {
+                if (collision == currentCamBound.gameObject.GetComponentInParent<BoxCollider2D>())
+                {
+                    currentCamBound = null;
+                    Debug.Log($"Cam Bound LEFT");
+                }
+            }
         }
     }
     #endregion

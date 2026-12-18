@@ -1,36 +1,43 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
     public RobotController robot;
-    [SerializeField] Collider2D cameraBoundsArea;
+    [SerializeField] Collider2D cameraBound1;
+    [SerializeField] Collider2D cameraBound2;
+    [SerializeField] float camFollowSpeed;
+    [SerializeField] float camFollowTime;
+    [SerializeField] float camPosZ;
     [SerializeField] Rigidbody2D rb;
+    Vector3 camFollowSpeedVector;
+
+    private void Awake()
+    {
+        camFollowSpeedVector = new Vector3(camFollowSpeed * Time.deltaTime, camFollowSpeed * Time.deltaTime);
+    }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         //Camera movement is based on player being/not being in area with restricted camera movement (See RobotController)
-        if (robot.camFollowX)
+
+        if (robot.currentCamBound)
         {
-            gameObject.transform.position = new Vector3(robot.transform.position.x, gameObject.transform.position.y, -10f);
+            ColliderDistance2D camBoundColPos = Physics2D.Distance(robot.col, robot.currentCamBound);
+            SmoothMovement(gameObject.transform.position, camBoundColPos.pointB);
         }
         else
         {
-            //gameObject.transform.position = new Vector3(robot.currentCamBoundX.position.x, gameObject.transform.position.y, -10f); //Unfinished
+            SmoothMovement(gameObject.transform.position, robot.transform.position);
         }
+        //SmoothMovement(gameObject.transform.position, robot.transform.position);
+    }
 
-        //Camera moves (with SmoothDamp) to a certain X/Y based on the position and scale of the bound's transform <---
-        //Add another variable for direction (since camera is reposisitoned differently based on if robot is at Top/Bottom Y-bound or Left/Right X-bound) <---
-
-        if (robot.camFollowY)
-        {
-            gameObject.transform.position = new Vector3(gameObject.transform.position.x, robot.transform.position.y, -10f);
-        }
-        else
-        {
-
-        }
+    void SmoothMovement(Vector2 currentPos, Vector2 targetPos)
+    {
+        gameObject.transform.position = Vector3.SmoothDamp(currentPos, targetPos, ref camFollowSpeedVector, camFollowTime) + new Vector3(0,0,-10f);
     }
 }
