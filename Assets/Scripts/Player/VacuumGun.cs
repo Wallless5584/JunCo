@@ -10,8 +10,8 @@ public class VacuumGun : MonoBehaviour
 {
     [Header("Controls")]
     [SerializeField] KeyCode suctionKey = KeyCode.LeftShift;
-    [SerializeField] KeyCode magnetKey = KeyCode.LeftAlt;
-    [SerializeField] KeyCode magnetKeyAlternative = KeyCode.RightAlt;
+    [SerializeField] KeyCode magnetKey = KeyCode.Mouse2;
+    [SerializeField] KeyCode magnetKeyAlternative = KeyCode.LeftAlt;
     [SerializeField] int fireMouseButton = 0;   // 0 = left click
 
     [Header("Suction range (cone in front of the gun)")]

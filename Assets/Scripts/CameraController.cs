@@ -6,8 +6,6 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     public RobotController robot;
-    [SerializeField] Collider2D cameraBound1;
-    [SerializeField] Collider2D cameraBound2;
     [SerializeField] float camFollowSpeed;
     [SerializeField] float camFollowTime;
     [SerializeField] float camPosZ;
